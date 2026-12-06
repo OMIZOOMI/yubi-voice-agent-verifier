@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #18263a;
+  background: #eff3f8;
+}
+body { margin: 0; }
+main { max-width: 75rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+header, .controls, .event-title, .evidence { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+header { justify-content: space-between; margin-bottom: 1.5rem; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0; letter-spacing: -.04em; }
+h2 { margin: 0 0 .8rem; font-size: 1.2rem; }
+button, select { font: inherit; color: inherit; background: white; border: 1px solid #8497b0; border-radius: .4rem; padding: .45rem .65rem; }
+button:not(:disabled) { cursor: pointer; }
+button:disabled { opacity: .55; }
+button:focus-visible, select:focus-visible { outline: 3px solid #3165cf; outline-offset: 2px; }
+#late-controls { margin-bottom: 1rem; }
+#late-controls button { background: #20375c; color: white; }
+.clocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+section { background: white; border: 1px solid #cbd5e3; border-radius: .7rem; padding: 1rem; min-width: 0; }
+ol { list-style: none; margin: 0; padding: 0; }
+li { border: 1px solid #d5deeb; border-radius: .45rem; padding: .7rem; margin-top: .55rem; overflow-wrap: anywhere; }
+time, .metadata { display: block; color: #435675; font-size: .86rem; }
+.detail { margin: .25rem 0 0; }
+.verdict-subtitle { margin: 0 0 .65rem; color: #435675; }
+.transcript { color: #435675; font-size: .9rem; }
+.gap, .insufficient_evidence, .late { color: #623c00; background: #fff0c4; }
+.gap { border: 1px dashed #9a6913; font-weight: 650; }
+.badge { display: inline-block; padding: .14rem .45rem; border-radius: .35rem; font-size: .84rem; font-weight: 750; }
+.actor { color: #20375c; background: #e7eef8; }
+.pass { color: #135131; background: #dcf5e7; }
+.violation, #error { color: #881c23; background: #ffe6e7; }
+#remediation { background: #a31721; color: white; padding: .8rem; font-weight: 750; border-radius: .4rem; }
+.selected { background: #e2edff; outline: 2px solid #3165cf; }
+.evidence { margin-top: .55rem; }
+.evidence button { font-size: .82rem; }
+[hidden] { display: none !important; }
+@media (max-width: 43rem) { .clocks { grid-template-columns: 1fr; } }

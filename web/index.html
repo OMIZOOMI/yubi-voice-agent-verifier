@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Replay &amp; Compliance Audit Workbench</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">≋</span> Compliance Workbench</div>
+    <nav class="tabs" aria-label="Workbench views">
+      <button type="button" data-view="replay" aria-pressed="true">Replay</button>
+      <button type="button" data-view="benchmark" aria-pressed="false">Benchmarks</button>
+    </nav>
+  </header>
+  <p id="error" class="error" role="alert" hidden></p>
+  <div id="replay-view" class="workspace">
+    <aside class="sidebar">
+      <h2>Demo scenarios</h2>
+      <nav id="scenarios" aria-label="Demo scenarios"></nav>
+    </aside>
+    <main class="main">
+      <div class="page-heading">
+        <div>
+          <h1 id="scenario-title">Replay</h1>
+          <p id="scenario-description">Loading demo scenarios…</p>
+        </div>
+        <span id="verdict" class="badge" aria-live="polite"></span>
+      </div>
+
+      <section class="card controls" aria-labelledby="ingestion-title">
+        <div class="controls-head">
+          <div class="section-label"><h2 id="ingestion-title">Ingestion replay</h2><output id="step-output" for="scrubber"></output></div>
+          <div class="button-group" id="playback-controls">
+            <button type="button" id="reset">Reset</button>
+            <button type="button" id="previous" aria-label="Previous delivery" title="Previous delivery">←</button>
+            <button type="button" id="next" aria-label="Next delivery" title="Next delivery">→</button>
+            <button type="button" id="play" class="primary">Play</button>
+          </div>
+        </div>
+        <label for="scrubber" class="sr-only">Ingestion step</label>
+        <input id="scrubber" type="range" min="0" max="1" value="0" disabled>
+        <div class="scale" id="step-ticks"></div>
+      </section>
+
+      <div id="alerts" class="alerts" aria-live="polite"></div>
+
+      <div class="audit-grid">
+        <section class="card" aria-labelledby="timeline-title">
+          <div class="card-heading">
+            <div>
+              <h2 id="timeline-title">Dual-clock timeline</h2>
+              <p>UTC · Ingestion order</p>
+            </div>
+            <span id="delivery-count" class="quiet mono"></span>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Delivery timeline table">
+            <table>
+              <thead><tr><th scope="col">Step</th><th scope="col">Event / Seq</th><th scope="col">Event time</th><th scope="col">Ingestion time</th><th scope="col">Lag</th></tr></thead>
+              <tbody id="timeline-body"></tbody>
+            </table>
+          </div>
+          <div id="event-detail" class="detail" aria-live="polite">Select an event to inspect its details and linked decisions.</div>
+        </section>
+
+        <section class="card" aria-labelledby="ledger-title">
+          <div class="card-heading">
+            <div>
+              <h2 id="ledger-title">Decision history</h2>
+              <p>Append-only ledger</p>
+            </div>
+            <span id="decision-count" class="quiet mono"></span>
+          </div>
+          <div id="ledger"></div>
+        </section>
+      </div>
+
+      <section class="card shuffle" aria-labelledby="shuffle-title">
+        <div class="card-heading">
+          <div><h2 id="shuffle-title">Arrival order comparison</h2><p>Compare the final evidence and rule outcomes across two ingestion orders.</p></div>
+          <div class="shuffle-controls">
+            <label><input id="duplicate" type="checkbox"> Include duplicate</label>
+            <button type="button" id="shuffle" disabled>Shuffle Arrival Order &amp; Replay</button>
+          </div>
+        </div>
+        <div id="comparison" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <main id="benchmark-view" class="main benchmark-view" hidden>
+    <div class="page-heading">
+      <div><h1>Replay benchmarks</h1><p>Default vs. WAL measurements from saved SQLite replay runs.</p></div>
+    </div>
+    <div id="benchmark-content" aria-live="polite"></div>
+  </main>
+</body>
+</html>

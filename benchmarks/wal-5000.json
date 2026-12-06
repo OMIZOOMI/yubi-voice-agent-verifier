@@ -1,0 +1,111 @@
+{
+  "seed": 42,
+  "runtime": {
+    "python": "3.11.1",
+    "sqlite": "3.39.4",
+    "os": "macOS-27.2-arm64-arm-64bit",
+    "architecture": "arm64",
+    "cpu": "arm"
+  },
+  "sqlite": {
+    "mode": "wal",
+    "journal_mode": "wal",
+    "synchronous": 2,
+    "wal_autocheckpoint_pages": 1000,
+    "main_db_bytes_before_close": 15458304,
+    "wal_bytes_before_close": 4152992,
+    "db_size_after_close_mb": 15.675392
+  },
+  "deliveries_processed": 21226,
+  "wall_seconds": 2.110849,
+  "deliveries_per_second": 10055.669543392256,
+  "timing_traced": false,
+  "delivery_latency_ms": {
+    "p50": 0.094084,
+    "p95": 0.134875,
+    "p99": 0.1615,
+    "max": 1.615125
+  },
+  "committed_deliveries_count": 20050,
+  "committed_deliveries_latency_ms": {
+    "p50": 0.095625,
+    "p95": 0.13575,
+    "p99": 0.16275,
+    "max": 1.615125
+  },
+  "duplicate_noop_deliveries_count": 1176,
+  "duplicate_noop_deliveries_latency_ms": {
+    "p50": 0.043083,
+    "p95": 0.054417,
+    "p99": 0.057916,
+    "max": 0.070375
+  },
+  "first_durable_decision_count": 5000,
+  "first_durable_decision_latency_ms": {
+    "p50": 0.080208,
+    "p95": 0.108458,
+    "p99": 0.141041,
+    "max": 1.011791
+  },
+  "first_durable_decision_includes_provisional": true,
+  "late_cancellation_revision_count": 300,
+  "late_cancellation_revision_latency_ms": {
+    "p50": 0.141667,
+    "p95": 0.17,
+    "p99": 0.181917,
+    "max": 0.772875
+  },
+  "late_cancellation_transitions_to_violation": {
+    "pass": 150,
+    "insufficient_evidence": 150
+  },
+  "process_peak_rss_bytes": 25526272,
+  "process_peak_rss_phase": "process high-water RSS through replay",
+  "calls": 5000,
+  "unique_deliveries": 20050,
+  "final_verdicts": {
+    "pass": 3750,
+    "violation": 750,
+    "insufficient_evidence": 500
+  },
+  "final_verdict_percent": {
+    "pass": 75.0,
+    "violation": 15.0,
+    "insufficient_evidence": 10.0
+  },
+  "unclosed_calls": 250,
+  "remediation_alerts": 750,
+  "calls_with_remediation_alerts": 750,
+  "calls_with_confidence_review_findings": 250,
+  "calls_routed_to_review": 1250,
+  "routed_to_review_percent": 25.0,
+  "deterministic_verdict_percent": 90.0,
+  "resolved_without_review_percent": 75.0,
+  "duplicate_deliveries": 1176,
+  "calls_per_second": 2368.7151473175013,
+  "headroom": {
+    "calls_per_day": 100000,
+    "calling_window_hours": 11,
+    "estimated_review_cases_per_day": 25000.0,
+    "loads": [
+      {
+        "burst_multiplier": 1,
+        "required_calls_per_second": 2.525252525252525,
+        "throughput_headroom_multiple": 938.0111983377305,
+        "estimated_review_cases_per_second": 0.6313131313131313
+      },
+      {
+        "burst_multiplier": 5,
+        "required_calls_per_second": 12.626262626262626,
+        "throughput_headroom_multiple": 187.60223966754612,
+        "estimated_review_cases_per_second": 3.1565656565656566
+      },
+      {
+        "burst_multiplier": 10,
+        "required_calls_per_second": 25.252525252525253,
+        "throughput_headroom_multiple": 93.80111983377306,
+        "estimated_review_cases_per_second": 6.313131313131313
+      }
+    ]
+  }
+}

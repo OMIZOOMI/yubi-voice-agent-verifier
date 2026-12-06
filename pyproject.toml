@@ -1,0 +1,6 @@
+[project]
+name = "yubi-challenge-04"
+version = "0.1.0"
+description = "Evidence-based verification of voice-agent call records"
+requires-python = "==3.11.1"
+dependencies = []

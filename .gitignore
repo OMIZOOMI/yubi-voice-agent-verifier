@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.jsonl
+/benchmark-output/
+/benchmarks/tmp/
+watermark-bench-*/
+replay-benchmark-*/

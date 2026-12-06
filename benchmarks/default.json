@@ -1,0 +1,94 @@
+{
+  "seed": 42,
+  "runtime": {
+    "python": "3.11.1",
+    "sqlite": "3.39.4",
+    "os": "macOS-27.2-arm64-arm-64bit",
+    "architecture": "arm64",
+    "cpu": "arm"
+  },
+  "sqlite": {
+    "mode": "default",
+    "journal_mode": "delete",
+    "synchronous": 2,
+    "wal_autocheckpoint_pages": 1000,
+    "wal_bytes_at_end_of_replay": 0,
+    "database_size_mb": 0.319488
+  },
+  "deliveries_processed": 418,
+  "wall_seconds": 0.451803209,
+  "deliveries_per_second": 925.181565056126,
+  "delivery_latency_ms": {
+    "p50": 0.639292,
+    "p95": 1.692542,
+    "p99": 6.805959,
+    "max": 88.88425
+  },
+  "first_durable_verdict_count": 100,
+  "first_durable_verdict_latency_ms": {
+    "p50": 0.546125,
+    "p95": 0.916,
+    "p99": 1.4525,
+    "max": 1.750458
+  },
+  "late_cancellation_revision_count": 6,
+  "late_cancellation_revision_latency_ms": {
+    "p50": 1.306125,
+    "p95": 3.273417,
+    "p99": 3.273417,
+    "max": 3.273417
+  },
+  "late_cancellation_transitions_to_violation": {
+    "pass": 3,
+    "insufficient_evidence": 3
+  },
+  "tracemalloc_peak_bytes": 72127,
+  "process_peak_rss_bytes": 21643264,
+  "calls": 100,
+  "unique_deliveries": 401,
+  "final_verdicts": {
+    "pass": 75,
+    "violation": 15,
+    "insufficient_evidence": 10
+  },
+  "final_verdict_percent": {
+    "pass": 75.0,
+    "violation": 15.0,
+    "insufficient_evidence": 10.0
+  },
+  "unclosed_calls": 5,
+  "remediation_alerts": 15,
+  "calls_with_remediation_alerts": 15,
+  "calls_with_confidence_review_findings": 5,
+  "calls_routed_to_review": 25,
+  "routed_to_review_percent": 25.0,
+  "deterministic_verdict_percent": 90.0,
+  "resolved_without_review_percent": 75.0,
+  "duplicate_deliveries": 17,
+  "calls_per_second": 221.33530264500624,
+  "headroom": {
+    "calls_per_day": 100000,
+    "calling_window_hours": 11,
+    "estimated_review_cases_per_day": 25000.0,
+    "loads": [
+      {
+        "burst_multiplier": 1,
+        "required_calls_per_second": 2.525252525252525,
+        "throughput_headroom_multiple": 87.64877984742247,
+        "estimated_review_cases_per_second": 0.6313131313131313
+      },
+      {
+        "burst_multiplier": 5,
+        "required_calls_per_second": 12.626262626262626,
+        "throughput_headroom_multiple": 17.529755969484494,
+        "estimated_review_cases_per_second": 3.1565656565656566
+      },
+      {
+        "burst_multiplier": 10,
+        "required_calls_per_second": 25.252525252525253,
+        "throughput_headroom_multiple": 8.764877984742247,
+        "estimated_review_cases_per_second": 6.313131313131313
+      }
+    ]
+  }
+}

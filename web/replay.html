@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Agent Replay</title>
+  <link rel="stylesheet" href="/replay.css">
+  <script src="/replay.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Voice Agent Replay</h1>
+      <div class="controls">
+        <label for="scenario">Scenario</label>
+        <select id="scenario" disabled></select>
+        <button id="reset" disabled>Reset</button>
+      </div>
+    </header>
+    <div class="controls" id="late-controls" hidden>
+      <button data-branch="revocation">Inject Late Event 3: Customer Revocation</button>
+      <button data-branch="filler">Inject Late Event 3: Agent Filler</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <section class="audit" aria-labelledby="verdict-heading">
+      <h2 id="verdict-heading">Current Verdict</h2>
+      <div id="verdict" aria-live="polite"></div>
+      <p id="remediation" role="alert" hidden></p>
+    </section>
+    <div class="clocks">
+      <section><h2>Event-Time Timeline</h2><ol id="event-timeline"></ol></section>
+      <section><h2>Ingestion-Time Log</h2><ol id="ingestion-log"></ol></section>
+    </div>
+    <section class="audit">
+      <h2>Decision History</h2>
+      <ol id="history"></ol>
+    </section>
+  </main>
+</body>
+</html>
