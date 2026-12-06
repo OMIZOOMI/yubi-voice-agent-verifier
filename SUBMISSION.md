@@ -3,7 +3,7 @@
 **Candidate Name** Om Nilesh Sawkare  
 **Institution & Roll Identifier** VIT Bhopal University | 23BCE11372  
 **GitHub Repository Link** https://github.com/OMIZOOMI/yubi-voice-agent-verifier  
-**Target Commit Hash** Provided in coordinator submission (frozen main HEAD)
+**Target Commit Hash** [`8fa2073e5e72eab1cc29d416d75c5fcbc517954e`](https://github.com/OMIZOOMI/yubi-voice-agent-verifier/commit/8fa2073e5e72eab1cc29d416d75c5fcbc517954e) *(code & tests freeze; `main` HEAD updates `SUBMISSION.md` only)*
 
 ## 1. Problem Definition
 
