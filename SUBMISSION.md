@@ -3,19 +3,17 @@
 **Candidate Name** Om Nilesh Sawkare  
 **Institution & Roll Identifier** VIT Bhopal University | 23BCE11372  
 **GitHub Repository Link** https://github.com/OMIZOOMI/yubi-voice-agent-verifier  
-**Target Commit Hash** [`0a6a1debb5294f45bc01c873ce779d1aedf5c019`](https://github.com/OMIZOOMI/yubi-voice-agent-verifier/commit/0a6a1debb5294f45bc01c873ce779d1aedf5c019)
+**Target Commit Hash** Provided in coordinator submission (frozen main HEAD)
 
 ## 1. Problem Definition
 
-Audit autonomous voice agents at 100,000 calls per day. In lending, an executed repayment needs active consent to the exact disclosed terms. A delayed customer revocation can change the audit result after execution. The auditor must distinguish proven breaches from gaps in evidence, identify the decisive receipts, and let a reviewer reconstruct what was known at each decision.
+Audit autonomous voice agents at 100,000 calls per day. A repayment requires active consent to the exact disclosed terms. Reviewers need to distinguish proven breaches from evidence gaps and reconstruct what the auditor knew when each decision was made.
 
 ## 2. Solution Approach with Use Case
 
-1. The collector sends normalized call events with stable IDs, sequence numbers, event times, and ingestion times. The final sequence establishes the expected coverage.
-2. The verifier uses event time to check whether disclosure, consent, and revocation preceded execution. Sequence gaps identify missing receipts. Ingestion order determines when the auditor can decide or must revise an earlier decision.
-3. The reviewer sees `pass`, `violation`, or `insufficient_evidence` and the supporting event IDs. A late receipt that establishes a new violation after execution can trigger `REMEDIATION_REQUIRED: REVERSAL_ALERT`.
-
-Deterministic rules provide reproducible findings locally. Ambiguous turns are escalated for human or LLM review, and independently proven violations retain precedence.
+1. The collector sends normalized, sequenced events. The final sequence establishes expected coverage.
+2. Event time determines validity. Ingestion order determines when the auditor has enough evidence to decide or revise.
+3. The auditor cites decisive receipts. Late evidence establishing a violation after execution can trigger `REMEDIATION_REQUIRED: REVERSAL_ALERT`.
 
 ## 3. User Interface Design
 
@@ -23,26 +21,37 @@ Deterministic rules provide reproducible findings locally. Ambiguous turns are e
 
 ## 4. System Architecture & Technical Approach
 
-The verifier indexes collector sequence slots, sorts reliable events by event time, and tracks state per action. Amounts use integer minor units. The authorization check requires exact amount, date, and fee disclosure before customer approval, with active matching approval at execution. In traces with a call start, transcript-bearing customer approval or revocation with a missing or null ASR score requires review.
+**Domain model.** An event is `(id, seq, t_event, t_ingest, type, payload, conf)`. For execution `x`, authorization requires contiguous, unconflicted coverage `{1..seq(x)}` at minimum. Streaming replay also checks coverage through the declared final sequence. For disclosure `d` and approval `a` of the same action, the intended event-time order is:
 
-Replay stores each evaluation as an append-only `DecisionRecord` chain linked by `supersedes_decision_id`. SQLite commits the receipt, decision, and remediation together. Streaming JSONL replay bounds the active buffer to 128 calls and spills inactive state using a 60-second ingestion watermark. Late receipts rehydrate relevant state for re-evaluation.
+```text
+t_event(d) < t_event(a) < t_event(x)
+terms(d) = terms(a) = terms(x)
+```
 
-The lending checks also enforce the 08:00–19:00 IST outbound calling window, recognize explicit off-hours authorization, and require recording disclosure before consent or execution. Speech checks flag sensitive disclosures and payment credential requests.
+Terms are the exact tuple of amount and fee in integer minor units and due date. Approval must survive without intervening revocation or a proposal reset. Modern transcript-bearing consent requires non-null `conf >= 0.85`. Replay uses sequence to break event-time ties, with strictly earlier disclosure. For `V ∈ {pass, insufficient_evidence, violation}`, proven violations dominate uncertainty, and unresolved evidence precludes a pass.
+
+**Implementation.** Sequence and ID dictionaries detect gaps, conflicts, and retries. A 128-call ordered dictionary provides average O(1) routing and caps resident call count. Entries inactive for 60 seconds spill to disk. Deterministic O(n log n) per-call verification keeps LLM inference off the hot path. Low-confidence turns can escalate to LLM or human review. SQLite WAL provides atomic receipt and decision commits with zero external dependencies. Indexed lookups reload only the affected call. Each append-only `DecisionRecord` links to its predecessor via `supersedes_decision_id`.
+
+Lending checks also enforce recording disclosure and recovery calling hours.
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
 A duplicate delivery cannot create a second effect. Distinct execution events for the same action prove a double execution. A gapped trace cannot pass. Append-only records preserve prior verdicts across late revisions.
 
+Adversarial tests cover late post-execution receipts carrying revocations, sequence gaps, duplicate bursts, low or omitted ASR scores, off-hours calling-window breaches, and spoken PII or OTP solicitation.
+
 Across 18 scenarios and 1,000 seeded delivery orders with duplicate bursts and delayed receipts, complete traces converge on the same verdict, reason codes, and evidence IDs. Removing each pre-execution receipt individually preserves an independently proven violation or yields insufficient evidence.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-The verified 100,000-call streaming SQLite WAL benchmark achieved **948.8 calls/s**, **2.977 ms p99** per-call evaluation latency, and **23.77 MB peak RSS**, with **8,000 evictions** and **5,000 late rehydrations**. The single-writer run used macOS arm64, CPython 3.11.1, SQLite 3.39.4, and seed 42. It processed 548,147 synthetic deliveries in 105.393 seconds. Replay timing includes commits, excluding workload generation and summary queries. The synthetic mix yielded definitive verdicts for 91% of calls.
+The verified 100,000-call SQLite WAL run processed 548,147 synthetic deliveries in 105.393 seconds. It achieved **948.8 calls/s** and **5,201 events/s**, about **376×** the 2.53 calls/s average over the 11-hour RBI calling window. Per-call p50/p95/p99 were **0.769 / 1.596 / 2.977 ms**. Peak RSS was **23.77 MB**, with **8,000 evictions** and **5,000 late rehydrations**. Verdicts were 57% pass, 34% violation, and 9% insufficient evidence.
+
+Single writer on macOS arm64, CPython 3.11.1, SQLite 3.39.4, seed 42. Replay timing includes commits and excludes workload generation and summary queries.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-Sorting takes O(n log n) time and O(n) working memory per call. Bounded caching trades WAL writes and rehydration cost for predictable memory on the benchmark workload. At 10× throughput, serialized commits, checkpoint I/O, and replay of long traces are likely bottlenecks. Partition by call ID and preserve per-call ordering and deduplication. Trusted collector timestamps and speaker attribution remain upstream assumptions.
+Sorting uses O(n) working memory per call. Bounded caching trades WAL writes and rehydration for predictable memory. At 10× scale, 1,000,000 calls/day (~5.5M events/day), serialized commits, checkpoint I/O, and long-trace replay are likely bottlenecks. Partition Kafka by `call_id`, use sharded workers with Postgres state stores, and move escalations to an async queue. Preserve per-call order and deduplication. Collector timestamps and speaker attribution remain upstream assumptions.
 
 ## 8. AI Assistance Audit Log
 
-OpenAI Codex assisted with source code, tests, benchmarking, and documentation. An initial AI-written masking regex could match an 18-digit substring within a longer separated digit run because its boundary check saw only the adjacent separator. The revised check extracts each full digit run before evaluating its length. A regression test covers a 20-digit spaced identifier.
+OpenAI Codex assisted with code, tests, benchmarks, and documentation. Google Gemini assisted with architecture review and submission audit. An initial AI-written masking regex could match an 18-digit substring within a longer separated digit run because its boundary check saw only the adjacent separator. The revised check extracts each full digit run before evaluating its length. A regression test covers a 20-digit spaced identifier.
